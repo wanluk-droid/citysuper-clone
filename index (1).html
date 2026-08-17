@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>city'super E-Shop — crafting a better lifestyle</title>
+<style>
+:root {
+  --dark-green: #1f3d2e;
+  --mid-green: #2f5540;
+  --accent-red: #c0453b;
+  --accent-orange: #d4703a;
+  --yellow: #e8b923;
+  --cream: #fdf6ec;
+  --cream-2: #fbeee0;
+  --text-dark: #262626;
+  --text-mid: #555;
+  --border-light: #e4e4e4;
+  --blue-link: #2b4a8f;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-dark);
+  background: #fff;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+button { font-family: inherit; cursor: pointer; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Disclaimer */
+.disclaimer-banner {
+  background: #fff3cd;
+  color: #664d03;
+  font-size: 12px;
+  text-align: center;
+  padding: 6px 12px;
+  border-bottom: 1px solid #ffe69c;
+}
+
+/* Top bar */
+.top-bar {
+  background: var(--dark-green);
+  color: #f2ede4;
+  font-size: 12px;
+}
+.top-bar-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 6px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.top-bar-tagline { opacity: 0.9; letter-spacing: 0.3px; }
+.top-bar-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.top-link { color: #f2ede4; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+.top-link:hover { text-decoration: underline; }
+.icon-link .top-icon { width: 14px; height: 14px; }
+.divider { opacity: 0.5; }
+
+/* Main header */
+.main-header {
+  background: #fff;
+  border-bottom: 1px solid var(--border-light);
+  position: relative;
+}
+.main-header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.logo-badge {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--dark-green);
+}
+.logo-text-group { display: flex; flex-direction: column; line-height: 1.1; }
+.logo-name {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--dark-green);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.logo-name em { font-style: italic; }
+.logo-tagline {
+  font-size: 10px;
+  color: var(--text-mid);
+  letter-spacing: 0.5px;
+}
+
+.search-form {
+  flex: 1;
+  display: flex;
+  max-width: 560px;
+  border: 1.5px solid var(--dark-green);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.search-form input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 9px 16px;
+  font-size: 14px;
+}
+.search-form button {
+  background: var(--dark-green);
+  border: none;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-icons { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--dark-green);
+  display: flex;
+  padding: 4px;
+}
+.cart-btn {
+  background: var(--mid-green);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 6px;
+}
+.mobile-menu-toggle span {
+  width: 22px;
+  height: 2px;
+  background: var(--dark-green);
+  display: block;
+}
+
+/* Category nav */
+.primary-nav {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 8px 20px 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13.5px;
+  flex-wrap: wrap;
+}
+.categories-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  font-weight: 600;
+  color: var(--text-dark);
+  padding: 4px 0;
+}
+.nav-divider { color: var(--border-light); }
+.nav-list { display: flex; flex-wrap: wrap; gap: 18px; }
+.nav-link { color: var(--blue-link); white-space: nowrap; }
+.nav-link:hover { text-decoration: underline; }
+.nav-link.accent { color: var(--accent-orange); font-weight: 600; }
+
+/* Hero */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, #e8735a 0%, #d8543f 55%, #c73f34 100%);
+  min-height: 340px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 30px 60px;
+}
+.hero-flags {
+  position: absolute;
+  top: 24px;
+  left: 60px;
+  display: flex;
+  gap: 22px;
+}
+.flag-pin {
+  width: 34px;
+  height: 44px;
+  border-radius: 4px 4px 0 0;
+  display: inline-block;
+}
+.flag-1 { background: repeating-linear-gradient(#fff, #fff 60%, #c0453b 60%, #c0453b); }
+.flag-2 { background: linear-gradient(#3a4a8f, #3a4a8f 33%, #fff 33%, #fff 66%, #c0453b 66%); }
+.flag-3 { background: #e8735a; }
+.flag-4 { background: linear-gradient(#e8b923, #e8b923 50%, #c0453b 50%); }
+.flag-5 { background: repeating-linear-gradient(90deg, #3a4a8f 0 8px, #fff 8px 10px, #c0453b 10px 18px); }
+
+.hero-content { position: relative; z-index: 2; color: #fff; max-width: 560px; }
+.hero-eyebrow {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+.hero-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 44px;
+  line-height: 1.15;
+  margin: 0 0 10px;
+  font-weight: 500;
+}
+.hero-title em { color: var(--yellow); font-style: italic; }
+.hero-cn {
+  font-size: 20px;
+  letter-spacing: 4px;
+  margin: 0;
+}
+.hero-mascot {
+  position: absolute;
+  right: 40px;
+  bottom: -10px;
+  width: 220px;
+}
+.mascot-svg { width: 100%; height: auto; }
+
+/* Content wrap */
+.content-wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 20px 50px;
+}
+
+/* Welcome + promos */
+.welcome-promos {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.welcome-card {
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+.welcome-title { font-weight: 700; margin: 0 0 4px; font-size: 14px; }
+.welcome-sub { margin: 0 0 12px; font-size: 12.5px; color: var(--text-mid); }
+.welcome-form { display: flex; align-items: center; gap: 8px; }
+.welcome-input-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 6px 12px;
+}
+.input-caption { font-size: 10px; color: var(--text-mid); }
+.welcome-input-wrap input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 12.5px;
+}
+.kbd-icon { color: var(--text-mid); }
+.welcome-submit {
+  background: var(--mid-green);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.promo-tile {
+  border-radius: 8px;
+  background: var(--cream-2);
+  position: relative;
+  min-height: 130px;
+  display: flex;
+  align-items: flex-start;
+  padding: 10px 12px;
+  background-size: cover;
+  background-position: center;
+}
+.promo-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--mid-green);
+  letter-spacing: 0.4px;
+}
+.promo-1 { background-image: linear-gradient(180deg, rgba(253,246,236,0.15), rgba(253,246,236,0.5)), linear-gradient(120deg,#e8c27a,#c0453b); }
+.promo-2 { background-image: linear-gradient(180deg, rgba(253,246,236,0.15), rgba(253,246,236,0.5)), linear-gradient(120deg,#8a3a30,#3a2b28); }
+.promo-3 { background-image: linear-gradient(180deg, rgba(253,246,236,0.15), rgba(253,246,236,0.5)), linear-gradient(120deg,#e8dcc4,#c9a86a); }
+
+/* Coupons */
+.coupons-bar {
+  background: #eaf1fb;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 20px;
+}
+.coupons-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue-link);
+  margin-bottom: 6px;
+}
+.coupon-count { color: var(--accent-red); }
+.coupon-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.coupon-icon { color: var(--blue-link); }
+.coupon-text { flex: 1; }
+.coupon-chevron { font-size: 18px; color: var(--text-mid); }
+
+/* Category strip */
+.category-strip { margin-bottom: 28px; overflow-x: auto; }
+.category-list {
+  display: flex;
+  gap: 26px;
+  min-width: max-content;
+  padding-bottom: 4px;
+}
+.category-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 68px;
+}
+.cat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #f1ede6;
+  display: block;
+}
+.cat-label { font-size: 11.5px; text-align: center; color: var(--text-dark); }
+.cat-fish { background: radial-gradient(circle at 35% 35%, #f4c9a8, #e08a4f); }
+.cat-lamb { background: radial-gradient(circle at 35% 35%, #f7d9d9, #d9736b); }
+.cat-pork { background: radial-gradient(circle at 35% 35%, #f9dede, #e8a6a0); }
+.cat-beef { background: radial-gradient(circle at 35% 35%, #8a5a3a, #3a2620); }
+.cat-meat { background: radial-gradient(circle at 35% 35%, #d9736b, #7a2b22); }
+.cat-sausage { background: radial-gradient(circle at 35% 35%, #e8b96a, #b8722f); }
+.cat-dumpling { background: radial-gradient(circle at 35% 35%, #fdf6ec, #e8dcc4); }
+.cat-pie { background: radial-gradient(circle at 35% 35%, #e8c27a, #a86a3a); }
+.cat-chocolate { background: radial-gradient(circle at 35% 35%, #7a5236, #3a281c); }
+.cat-coffee { background: radial-gradient(circle at 35% 35%, #d9b98a, #6b4527); }
+.cat-tea { background: radial-gradient(circle at 35% 35%, #e8d9a8, #b89a4a); }
+
+/* Rankings + savings */
+.rankings-savings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.panel { }
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.panel-header h2 { font-size: 17px; margin: 0; }
+.panel-pagination { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-mid); }
+.page-arrow {
+  background: none;
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  color: var(--text-mid);
+}
+.page-arrow:disabled { opacity: 0.4; cursor: default; }
+
+.tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.tab {
+  background: none;
+  border: none;
+  padding: 6px 0 10px;
+  color: var(--text-mid);
+  border-bottom: 2px solid transparent;
+}
+.tab.active {
+  color: var(--accent-red);
+  border-bottom-color: var(--accent-red);
+  font-weight: 600;
+}
+
+.ranking-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+}
+.ranking-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rank-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--text-dark);
+  color: #fff;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.rank-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  background: #eee;
+}
+.thumb-chicken { background: radial-gradient(circle at 35% 35%, #f7e0c9, #d9a86a); }
+.thumb-beef { background: radial-gradient(circle at 35% 35%, #8a5a3a, #3a2620); }
+.thumb-wing { background: radial-gradient(circle at 35% 35%, #f9dede, #e8a6a0); }
+.thumb-generic-4, .thumb-generic-5, .thumb-generic-6 { background: repeating-linear-gradient(45deg, #eee, #eee 6px, #e2e2e2 6px, #e2e2e2 12px); }
+.rank-name { font-size: 12.5px; line-height: 1.35; }
+.evidence-note { color: #999; font-style: italic; }
+
+.deal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.deal-card {
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.deal-card--wide { grid-column: 1 / -1; flex-direction: row; align-items: center; flex-wrap: wrap; }
+.deal-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--yellow);
+  color: #3a2b1e;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+.deal-thumb {
+  width: 100%;
+  height: 90px;
+  border-radius: 6px;
+  background: #eee;
+}
+.deal-card--wide .deal-thumb { width: 120px; height: 80px; flex-shrink: 0; }
+.thumb-sake { background: linear-gradient(160deg, #f0c85a 30%, #2b4a8f 30%); }
+.thumb-champagne { background: linear-gradient(160deg, #3a5a4a 40%, #1a2b22 40%); }
+.thumb-bottleset { background: repeating-linear-gradient(90deg, #7a2b22 0 25px, #3a2b1e 25px 50px, #2b4a8f 50px 75px); }
+.deal-price-row { display: flex; align-items: baseline; gap: 8px; }
+.deal-price-old { font-size: 12px; color: var(--text-mid); text-decoration: line-through; }
+.deal-price-new { font-size: 16px; font-weight: 700; color: var(--accent-red); }
+.deal-saved {
+  font-size: 11px;
+  color: #2f7a4d;
+  background: #e6f4ea;
+  align-self: flex-start;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.deal-add {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: var(--mid-green);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  font-size: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.deal-card--wide .deal-add { position: static; margin-left: auto; }
+
+.site-footer {
+  background: var(--dark-green);
+  color: #cfd9d1;
+  text-align: center;
+  font-size: 11.5px;
+  padding: 14px 20px;
+}
+
+/* ===================== Responsive ===================== */
+
+/* 1024px */
+@media (max-width: 1024px) {
+  .welcome-promos { grid-template-columns: 1fr 1fr; }
+  .hero { padding: 26px 40px; min-height: 300px; }
+  .hero-title { font-size: 36px; }
+  .hero-mascot { width: 170px; right: 20px; }
+}
+
+/* 768px */
+@media (max-width: 768px) {
+  .main-header-inner { flex-wrap: wrap; }
+  .search-form { order: 3; max-width: 100%; flex-basis: 100%; margin-top: 8px; }
+  .mobile-menu-toggle { display: flex; }
+  .primary-nav { display: none; }
+  .primary-nav.open { display: flex; flex-direction: column; align-items: flex-start; }
+  .primary-nav.open .nav-list { flex-direction: column; gap: 10px; }
+  .welcome-promos { grid-template-columns: 1fr 1fr; }
+  .rankings-savings { grid-template-columns: 1fr; }
+  .hero { flex-direction: column; align-items: flex-start; padding: 24px 24px 130px; }
+  .hero-flags { position: static; margin-bottom: 16px; }
+  .hero-mascot { position: absolute; bottom: 0; right: 10px; width: 150px; }
+  .top-bar-inner { flex-direction: column; align-items: flex-start; }
+}
+
+/* 390px (mobile) */
+@media (max-width: 480px) {
+  .welcome-promos { grid-template-columns: 1fr; }
+  .ranking-list { grid-template-columns: 1fr; }
+  .deal-grid { grid-template-columns: 1fr; }
+  .deal-card--wide { flex-direction: column; align-items: stretch; }
+  .deal-card--wide .deal-add { margin-left: 0; align-self: flex-end; }
+  .hero-title { font-size: 28px; }
+  .hero-eyebrow { font-size: 16px; }
+  .logo-badge { font-size: 20px; }
+  .logo-name { font-size: 17px; }
+  .nav-list { gap: 12px; }
+  .category-strip { -webkit-overflow-scrolling: touch; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Non-affiliation disclosure -->
+<div class="disclaimer-banner">
+  Unofficial fan-made prototype recreated from a screenshot for demonstration purposes only. Not affiliated with, endorsed by, or connected to city'super.
+</div>
+
+<!-- Top utility bar -->
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <span class="top-bar-tagline">crafting a better lifestyle</span>
+    <nav class="top-bar-links" aria-label="Utility navigation">
+      <a href="#" class="top-link">LOG-ON</a>
+      <span class="divider" aria-hidden="true">|</span>
+      <a href="#" class="top-link">Festive Hamper</a>
+      <span class="divider" aria-hidden="true">|</span>
+      <a href="#" class="top-link icon-link">
+        <svg class="top-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="12" y="16" text-anchor="middle" font-size="12" fill="currentColor">?</text></svg>
+        Help and Support
+      </a>
+      <span class="divider" aria-hidden="true">|</span>
+      <a href="#" class="top-link icon-link">
+        <svg class="top-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9" r="2" fill="currentColor"/></svg>
+        Store Locator
+      </a>
+      <span class="divider" aria-hidden="true">|</span>
+      <a href="#" class="top-link">中文繁體</a>
+    </nav>
+  </div>
+</div>
+
+<!-- Main header -->
+<header class="main-header">
+  <div class="main-header-inner">
+    <a href="#" class="logo" aria-label="city'super home">
+      <span class="logo-badge">30</span>
+      <span class="logo-text-group">
+        <span class="logo-name"><em>city</em>'super</span>
+        <span class="logo-tagline">crafting a better lifestyle</span>
+      </span>
+    </a>
+
+    <form class="search-form" role="search">
+      <label for="site-search" class="visually-hidden">Search for products, brands, or categories</label>
+      <input type="search" id="site-search" placeholder="Search for products, brands, or categories...">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#fff" stroke-width="2"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+
+    <div class="header-icons">
+      <button class="icon-btn" aria-label="Account">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20s-7-4.5-9.3-9C1.4 7.8 3 5 6 5c2 0 3.3 1.2 4 2.2C10.7 6.2 12 5 14 5c3 0 4.6 2.8 3.3 6-2.3 4.5-9.3 9-9.3 9z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" aria-label="Shopping bag">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+      </button>
+    </div>
+
+    <button class="mobile-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Category navigation -->
+  <nav class="primary-nav" id="primary-nav" aria-label="Product categories">
+    <button class="categories-btn">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2"/><line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2"/><line x1="3" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="2"/></svg>
+      Categories
+    </button>
+    <span class="nav-divider" aria-hidden="true">|</span>
+    <ul class="nav-list">
+      <li><a href="#" class="nav-link accent">New &amp; Season</a></li>
+      <li><a href="#" class="nav-link">Meat &amp; Seafood</a></li>
+      <li><a href="#" class="nav-link">Fruit &amp; Vegetable</a></li>
+      <li><a href="#" class="nav-link">Cheese &amp; Delicatessen</a></li>
+      <li><a href="#" class="nav-link">Dairy, Egg &amp; Bread</a></li>
+      <li><a href="#" class="nav-link">Chilled &amp; Frozen Food</a></li>
+      <li><a href="#" class="nav-link">Grocery &amp; Beverage</a></li>
+      <li><a href="#" class="nav-link">Snacks &amp; Chips</a></li>
+      <li><a href="#" class="nav-link accent">Alcoholic Beverage</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero banner -->
+  <section class="hero" aria-label="Seasonal promotion">
+    <div class="hero-flags" aria-hidden="true">
+      <span class="flag-pin flag-1"></span>
+      <span class="flag-pin flag-2"></span>
+      <span class="flag-pin flag-3"></span>
+      <span class="flag-pin flag-4"></span>
+      <span class="flag-pin flag-5"></span>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Seasonal Peach</p>
+      <h1 class="hero-title">Reaching for<br>the <em>Summer</em> Bliss</h1>
+      <p class="hero-cn">夏桃祭</p>
+    </div>
+    <div class="hero-mascot" role="img" aria-label="Illustrated bear mascot wearing a straw hat and city'super apron, holding a basket of peaches">
+      <svg viewBox="0 0 260 260" class="mascot-svg">
+        <circle cx="130" cy="120" r="70" fill="#fff8ee"/>
+        <ellipse cx="95" cy="105" rx="10" ry="14" fill="#fff8ee"/>
+        <ellipse cx="165" cy="105" rx="10" ry="14" fill="#fff8ee"/>
+        <path d="M60 90 C70 40 190 40 200 90" fill="#e2b45a"/>
+        <ellipse cx="130" cy="70" rx="78" ry="20" fill="#e2b45a"/>
+        <path d="M100 130 q30 20 60 0" fill="none" stroke="#3a2b1e" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="105" cy="112" r="3" fill="#3a2b1e"/>
+        <circle cx="155" cy="112" r="3" fill="#3a2b1e"/>
+        <ellipse cx="130" cy="122" rx="9" ry="6" fill="#3a2b1e"/>
+        <rect x="60" y="180" width="140" height="60" rx="10" fill="#c0453b"/>
+        <rect x="95" y="190" width="70" height="34" rx="4" fill="#fdf1e4"/>
+        <text x="130" y="204" text-anchor="middle" font-size="10" fill="#c0453b" font-family="Georgia, serif"><tspan font-style="italic">city</tspan>'super</text>
+        <text x="130" y="216" text-anchor="middle" font-size="6" fill="#c0453b">crafting a better lifestyle</text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="content-wrap">
+    <!-- Welcome + promo tiles -->
+    <section class="welcome-promos">
+      <div class="welcome-card">
+        <p class="welcome-title">Welcome to city'super E-Shop!</p>
+        <p class="welcome-sub">Log in to unlock exclusive offers and personalized recommendations.</p>
+        <form class="welcome-form">
+          <label for="welcome-email" class="visually-hidden">Email</label>
+          <div class="welcome-input-wrap">
+            <span class="input-caption">Email</span>
+            <input type="email" id="welcome-email" placeholder="user@example.com">
+            <svg class="kbd-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><line x1="6" y1="11" x2="6" y2="11" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <button type="submit" class="welcome-submit" aria-label="Submit email">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" stroke="#fff" stroke-width="2"/><polyline points="12,5 19,12 12,19" fill="none" stroke="#fff" stroke-width="2"/></svg>
+          </button>
+        </form>
+      </div>
+
+      <a href="#" class="promo-tile promo-1">
+        <span class="promo-label">TODAY'S PICKS</span>
+      </a>
+      <a href="#" class="promo-tile promo-2">
+        <span class="promo-label">POPULAR CATEGORIES</span>
+      </a>
+      <a href="#" class="promo-tile promo-3">
+        <span class="promo-label">LIMITED-TIME OFFER</span>
+      </a>
+    </section>
+
+    <!-- Coupons -->
+    <section class="coupons-bar">
+      <div class="coupons-heading">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9a2 2 0 0 1 0-4h18a2 2 0 0 1 0 4 1.2 1.2 0 0 0 0 6 2 2 0 0 1 0 4H3a2 2 0 0 1 0-4 1.2 1.2 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        MY COUPONS <span class="coupon-count">(1)</span>
+      </div>
+      <a href="#" class="coupon-row">
+        <span class="coupon-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 9a2 2 0 0 1 0-4h18a2 2 0 0 1 0 4 1.2 1.2 0 0 0 0 6 2 2 0 0 1 0 4H3a2 2 0 0 1 0-4 1.2 1.2 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </span>
+        <span class="coupon-text">Wine Bulk Offer (3 Bottles)</span>
+        <span class="coupon-chevron" aria-hidden="true">&#8250;</span>
+      </a>
+    </section>
+
+    <!-- Category icons -->
+    <section class="category-strip" aria-label="Shop by category">
+      <ul class="category-list">
+        <li><span class="cat-icon cat-fish" aria-hidden="true"></span><span class="cat-label">Fish</span></li>
+        <li><span class="cat-icon cat-lamb" aria-hidden="true"></span><span class="cat-label">Lamb</span></li>
+        <li><span class="cat-icon cat-pork" aria-hidden="true"></span><span class="cat-label">Pork</span></li>
+        <li><span class="cat-icon cat-beef" aria-hidden="true"></span><span class="cat-label">Beef</span></li>
+        <li><span class="cat-icon cat-meat" aria-hidden="true"></span><span class="cat-label">Meat</span></li>
+        <li><span class="cat-icon cat-sausage" aria-hidden="true"></span><span class="cat-label">Sausage</span></li>
+        <li><span class="cat-icon cat-dumpling" aria-hidden="true"></span><span class="cat-label">Dumpling</span></li>
+        <li><span class="cat-icon cat-pie" aria-hidden="true"></span><span class="cat-label">Pie</span></li>
+        <li><span class="cat-icon cat-chocolate" aria-hidden="true"></span><span class="cat-label">Chocolate</span></li>
+        <li><span class="cat-icon cat-coffee" aria-hidden="true"></span><span class="cat-label">Coffee</span></li>
+        <li><span class="cat-icon cat-tea" aria-hidden="true"></span><span class="cat-label">Tea</span></li>
+      </ul>
+    </section>
+
+    <!-- Rankings + Savings -->
+    <section class="rankings-savings">
+      <div class="panel rankings-panel">
+        <div class="panel-header">
+          <h2>Today's Top Rankings</h2>
+          <div class="panel-pagination" aria-hidden="true">
+            <button class="page-arrow" disabled>&#8249;</button>
+            <span class="page-count">1/3</span>
+            <button class="page-arrow">&#8250;</button>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Ranking categories">
+          <button class="tab active" role="tab" aria-selected="true">Meat</button>
+          <button class="tab" role="tab" aria-selected="false">Japanese Grocery</button>
+          <button class="tab" role="tab" aria-selected="false">Wine</button>
+        </div>
+        <ol class="ranking-list">
+          <li class="ranking-item">
+            <span class="rank-badge">1</span>
+            <span class="rank-thumb thumb-chicken" aria-hidden="true"></span>
+            <span class="rank-name">DAYLESFORD ORGANIC UK Chilled Organic Chicken Breast Boneless (400g)</span>
+          </li>
+          <li class="ranking-item">
+            <span class="rank-badge">2</span>
+            <span class="rank-thumb thumb-beef" aria-hidden="true"></span>
+            <span class="rank-name">AUS ORGANIC BEEF Australian Chilled 100% Grass Fed Organic Beef Tenderloin (200g)</span>
+          </li>
+          <li class="ranking-item">
+            <span class="rank-badge">3</span>
+            <span class="rank-thumb thumb-wing" aria-hidden="true"></span>
+            <span class="rank-name">DAYLESFORD ORGANIC UK Chilled Organic Chicken Mid Joint Wing (400g)</span>
+          </li>
+          <li class="ranking-item ranking-item--evidence-blocked">
+            <span class="rank-badge">4</span>
+            <span class="rank-thumb thumb-generic-4" aria-hidden="true"></span>
+            <span class="rank-name evidence-note">Product name cropped out of screenshot</span>
+          </li>
+          <li class="ranking-item ranking-item--evidence-blocked">
+            <span class="rank-badge">5</span>
+            <span class="rank-thumb thumb-generic-5" aria-hidden="true"></span>
+            <span class="rank-name evidence-note">Product name cropped out of screenshot</span>
+          </li>
+          <li class="ranking-item ranking-item--evidence-blocked">
+            <span class="rank-badge">6</span>
+            <span class="rank-thumb thumb-generic-6" aria-hidden="true"></span>
+            <span class="rank-name evidence-note">Product name cropped out of screenshot</span>
+          </li>
+        </ol>
+      </div>
+
+      <div class="panel savings-panel">
+        <div class="panel-header">
+          <h2>Today's Top Savings</h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Savings categories">
+          <button class="tab active" role="tab" aria-selected="true">Sake</button>
+          <button class="tab" role="tab" aria-selected="false">Chocolate</button>
+          <button class="tab" role="tab" aria-selected="false">Wine</button>
+        </div>
+        <div class="deal-grid">
+          <div class="deal-card">
+            <span class="deal-badge">22% off</span>
+            <span class="deal-thumb thumb-sake" aria-hidden="true"></span>
+            <span class="deal-price-row">
+              <span class="deal-price-old">$220.00</span>
+              <span class="deal-price-new">$170.00</span>
+            </span>
+            <span class="deal-saved">Saved $50.00</span>
+            <button class="deal-add" aria-label="Add to bag">+</button>
+          </div>
+          <div class="deal-card">
+            <span class="deal-badge">19% off</span>
+            <span class="deal-thumb thumb-champagne" aria-hidden="true"></span>
+            <span class="deal-price-row">
+              <span class="deal-price-old">$980.00</span>
+              <span class="deal-price-new">$785.00</span>
+            </span>
+            <span class="deal-saved">Saved $195.00</span>
+            <button class="deal-add" aria-label="Add to bag">+</button>
+          </div>
+          <div class="deal-card deal-card--wide">
+            <span class="deal-badge">32% off</span>
+            <span class="deal-thumb thumb-bottleset" aria-hidden="true"></span>
+            <span class="deal-price-row">
+              <span class="deal-price-old">$1,280.00</span>
+              <span class="deal-price-new">$870.00</span>
+            </span>
+            <span class="deal-saved">Saved $410.00</span>
+            <button class="deal-add" aria-label="Add to bag">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>Unofficial recreation for demonstration purposes only. All product names, prices, and imagery are illustrative. Not affiliated with city'super.</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Mobile menu toggle
+  var toggle = document.querySelector('.mobile-menu-toggle');
+  var nav = document.getElementById('primary-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  }
+
+  // Tab switching (visual only, each panel's tabs are independent)
+  document.querySelectorAll('.tabs').forEach(function (tabGroup) {
+    var tabs = tabGroup.querySelectorAll('.tab');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+      });
+    });
+  });
+
+  // Search / welcome forms are visible-only prototypes; prevent navigation
+  document.querySelectorAll('form').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+    });
+  });
+});
+
+</script>
+
+<!-- BotBonnie WebChat -->
+<script>
+  // Never place BotBonnie API tokens, API secrets, or CRM keys in static frontend code.
+  const BOTBONNIE_PAGE_ID = "page-696664fe47ad4f85918f0e82";
+
+  window.BBAsyncInit = function () {
+    BB.init({
+      appId: BOTBONNIE_PAGE_ID
+    });
+  };
+</script>
+<script async type="text/javascript" src="https://asset.botbonnie.com/sdk/sdk.js"></script>
+</body>
+</html>
